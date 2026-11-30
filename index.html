@@ -399,6 +399,16 @@ footer { background: var(--surface); border-top: 1px solid var(--border); paddin
 .problem-lines em { color: var(--brand); }
 .step-inner .step-n { font-family: var(--font-display); font-size: 1.1rem; color: var(--brand); margin-bottom: 0.6rem; display: block; }
 .hero-micro { font-size: 0.8rem; color: var(--gray2); margin-top: 1rem; opacity: 0; animation: fadeUp 0.9s 0.65s forwards; }
+.press-strip { display: inline-flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; justify-content: center; margin-top: 2rem; padding: 0.55rem 1.2rem; border: 1px solid var(--border); border-radius: 50px; background: var(--surface); color: var(--gray); text-decoration: none; opacity: 0; animation: fadeUp 0.9s 0.75s forwards; transition: border-color .2s, color .2s; }
+.press-strip:hover { border-color: var(--brand); color: var(--white); }
+.press-label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray2); }
+.press-logo { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.04em; color: var(--white); }
+.press-ed { font-size: 0.8rem; color: var(--gray); }
+.press-card { display: block; margin: 0 0 1.5rem; padding: 1.1rem 1.3rem; border: 1px solid var(--border); border-left: 3px solid var(--brand); border-radius: 14px; background: var(--surface); text-decoration: none; transition: border-color .2s, transform .2s; }
+.press-card:hover { border-color: var(--brand); transform: translateY(-2px); }
+.press-card .press-meta { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.45rem; }
+.press-card .press-title { color: var(--white); font-size: 1rem; line-height: 1.5; font-weight: 500; }
+.press-card .press-more { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.55rem; font-size: 0.85rem; font-weight: 600; color: var(--brand); }
 .pd { text-align: center; font-size: 0.85rem; color: var(--gray); margin-top: 1.5rem; font-style: italic; }
 
 @media (max-width: 768px) {
@@ -466,6 +476,13 @@ footer { background: var(--surface); border-top: 1px solid var(--border); paddin
     </a>
   </div>
   <p class="hero-micro">Sin cuenta. Sin tarjeta. Desde el navegador.</p>
+
+  <a class="press-strip" href="https://www.elespanol.com/malaga/economia/tecnologia/20261130/salesduo-startup-malaguena-entrena-comerciales-clientes-simulados-digitales/1003744475532_0.html" target="_blank" rel="noopener">
+    <span class="press-label">Como se ha visto en</span>
+    <span class="press-logo">EL ESPAÑOL</span>
+    <span class="press-ed">Málaga</span>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+  </a>
 
   <div class="hero-scroll">
     <div class="scroll-line"></div>
@@ -572,6 +589,11 @@ footer { background: var(--surface); border-top: 1px solid var(--border); paddin
         <h3 style="font-family:var(--font-display); font-size:1.7rem; letter-spacing:-0.02em; margin-bottom:0.9rem;">Daniel Ruiz</h3>
         <p style="color:var(--gray); font-size:0.98rem; line-height:1.75; margin-bottom:1rem;">Más de 15 años asesorando a empresas de software, energía y renovables e inmobiliaria. SalesDuo fue reconocida como mejor startup del programa de EOI e Incyde en el Polo Digital de Málaga.</p>
         <p style="color:var(--white); font-size:1.05rem; line-height:1.6; font-style:italic; margin-bottom:1.5rem;">"He visto a muchos comerciales nuevos quemarse en sus primeras llamadas. SalesDuo es el entrenamiento que me habría gustado tener."</p>
+        <a class="press-card" href="https://www.elespanol.com/malaga/economia/tecnologia/20261130/salesduo-startup-malaguena-entrena-comerciales-clientes-simulados-digitales/1003744475532_0.html" target="_blank" rel="noopener">
+          <span class="press-meta"><span class="press-logo">EL ESPAÑOL</span><span class="press-ed">Málaga · 30 nov 2026</span></span>
+          <span class="press-title">«SalesDuo, la startup malagueña que entrena a los comerciales con clientes simulados digitales»</span><br>
+          <span class="press-more">Leer el artículo <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+        </a>
         <a href="https://www.linkedin.com/in/danielrc713" target="_blank" rel="noopener" class="btn-secondary">
           Ver mi LinkedIn
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
