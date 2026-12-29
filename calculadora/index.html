@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora: ¿cuánto te cuesta un comercial que no vende? | SalesDuo</title>
+<meta name="description" content="Pon tus números y mira cuánto pierdes con cada comercial que no llega a vender: sueldo, horas del responsable, leads quemados y gestoría. Gratis.">
+<link rel="canonical" href="https://www.salesduo.es/calculadora">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.salesduo.es/calculadora">
+<meta property="og:title" content="¿Cuánto te cuesta un comercial que no vende?">
+<meta property="og:description" content="Pon tus números y míralo en 1 minuto.">
+<link rel="icon" type="image/svg+xml" href="/favicon-salesduo-v2.svg">
+<script src="/consent.js" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/visitas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#F5F7FA; --surface:#FFFFFF; --border:#E4E8EF; --brand:#0070D6; --brand2:#0091FF; --green:#008A4B; --ink:#0B1220; --gray:#5B6474; --red:#D92D4A; --radius:20px; --font-display:'DM Serif Display',serif; --font-body:'DM Sans',sans-serif; }
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--ink); font-family:var(--font-body); font-weight:400; line-height:1.6; }
+[hidden] { display:none !important; }
+a { color:var(--brand); }
+:focus-visible { outline:3px solid rgba(0,145,255,.45); outline-offset:2px; }
+nav { display:flex; align-items:center; justify-content:space-between; padding:0 5vw; height:72px; background:var(--surface); border-bottom:1px solid var(--border); }
+.nav-logo { font-family:var(--font-display); font-size:1.4rem; letter-spacing:-.02em; color:var(--ink); text-decoration:none; }
+.nav-logo span { color:var(--brand); }
+.nav-cta { background:var(--brand); color:#fff; padding:.55rem 1.4rem; border-radius:50px; font-weight:600; font-size:.85rem; text-decoration:none; }
+.nav-cta:hover { background:#005fb6; }
+
+main { max-width:1100px; margin:0 auto; padding:56px 5vw 72px; }
+header { text-align:center; margin-bottom:2.5rem; }
+h1 { font-family:var(--font-display); font-weight:400; font-size:clamp(2.2rem,5vw,4rem); line-height:1.08; letter-spacing:-.03em; max-width:20ch; margin:0 auto 1rem; }
+h1 em { color:var(--brand); }
+header p { color:var(--gray); font-size:1.1rem; }
+
+.grid { display:grid; grid-template-columns:1.3fr 1fr; gap:1.5rem; align-items:start; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:2rem; }
+h2 { font-family:var(--font-display); font-weight:400; font-size:1.5rem; letter-spacing:-.02em; line-height:1.2; }
+
+fieldset { border:0; margin-bottom:1.5rem; }
+legend { font-size:.95rem; font-weight:500; margin-bottom:.6rem; }
+.chips { display:flex; flex-wrap:wrap; gap:.5rem; }
+.chips label { position:relative; cursor:pointer; }
+.chips input { position:absolute; opacity:0; inset:0; cursor:pointer; }
+.chips span { display:block; padding:.5rem 1rem; border:1px solid var(--border); border-radius:50px; font-size:.9rem; color:var(--gray); transition:border-color .15s; }
+.chips label:hover span { border-color:var(--brand); }
+.chips input:checked + span { background:var(--brand); border-color:var(--brand); color:#fff; font-weight:500; }
+.chips input:focus-visible + span { outline:3px solid rgba(0,145,255,.45); outline-offset:2px; }
+
+#campos { display:grid; grid-template-columns:1fr 1fr; column-gap:2rem; }
+.field { display:flex; flex-direction:column; justify-content:space-between; padding:1rem 0; border-top:1px solid var(--border); }
+.field-top { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; }
+.field label { font-size:.95rem; font-weight:500; line-height:1.35; }
+.field small { display:block; color:var(--gray); font-size:.82rem; font-weight:400; }
+.num { display:flex; align-items:center; gap:.35rem; flex-shrink:0; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:0 .7rem; }
+.num:focus-within { border-color:var(--brand); }
+.num input { width:3rem; border:0; outline:0; background:none; text-align:right; font:600 1rem var(--font-body); color:var(--ink); padding:.55rem 0; appearance:textfield; -moz-appearance:textfield; }
+.num input::-webkit-inner-spin-button { display:none; }
+.num span { color:var(--gray); font-size:.85rem; }
+input[type=range] { width:100%; margin-top:.7rem; accent-color:var(--brand); height:24px; cursor:pointer; }
+
+.total-label { color:var(--gray); font-size:.95rem; }
+.total { font-family:var(--font-display); font-size:clamp(3rem,6vw,4.4rem); line-height:1.1; letter-spacing:-.03em; color:var(--red); font-variant-numeric:tabular-nums; }
+.total-sub { color:var(--gray); font-size:.95rem; margin-bottom:1.5rem; }
+.bar { display:flex; height:14px; border-radius:7px; overflow:hidden; gap:2px; margin-bottom:1rem; }
+.bar i { display:block; min-width:0; transition:flex-grow .25s; }
+.c1 { background:#0070D6; } .c2 { background:#B45309; } .c3 { background:#D92D4A; } .c4 { background:#5B6474; }
+.rows { list-style:none; }
+.rows li { display:flex; align-items:center; gap:.6rem; padding:.5rem 0; font-size:.95rem; }
+.rows i { width:10px; height:10px; border-radius:3px; flex-shrink:0; }
+.rows b { margin-left:auto; font-weight:600; font-variant-numeric:tabular-nums; }
+.rows .year { border-top:1px solid var(--border); margin-top:.4rem; padding-top:.9rem; font-weight:500; }
+.locked b { filter:blur(6px); user-select:none; }
+
+.form { border-top:1px solid var(--border); margin-top:1.2rem; padding-top:1.4rem; }
+.form h2 { margin-bottom:1rem; }
+.fg { margin-bottom:.8rem; }
+.fg label { display:block; font-size:.88rem; font-weight:500; margin-bottom:.3rem; }
+.fg label span { color:var(--gray); font-weight:400; }
+.fg input { width:100%; background:var(--surface); border:1px solid #C9D1DD; border-radius:10px; padding:.8rem 1rem; font:400 1rem var(--font-body); color:var(--ink); }
+.fg input:focus { border-color:var(--brand); outline:3px solid rgba(0,145,255,.2); }
+.check { display:flex; gap:.7rem; align-items:flex-start; background:var(--bg); border-radius:12px; padding:.9rem 1rem; margin-bottom:.9rem; font-size:.88rem; line-height:1.5; cursor:pointer; }
+.check input { width:20px; height:20px; flex-shrink:0; margin-top:.1rem; accent-color:var(--brand); }
+.submit { width:100%; padding:1rem; background:var(--brand); color:#fff; border:0; border-radius:12px; font:600 1rem var(--font-body); cursor:pointer; }
+.submit:hover { background:#005fb6; }
+.submit:disabled { opacity:.6; cursor:default; }
+.legal { color:var(--gray); font-size:.78rem; line-height:1.5; margin-top:.8rem; }
+.error { color:var(--red); font-size:.9rem; font-weight:500; margin-bottom:.8rem; }
+.ok { background:rgba(0,138,75,.07); border:1px solid rgba(0,138,75,.25); border-radius:14px; padding:1.2rem; margin-top:1.2rem; }
+.ok h2 { color:var(--green); margin-bottom:.4rem; }
+.ok a { display:inline-block; margin-top:.8rem; font-weight:600; }
+.how { margin-top:1.5rem; color:var(--gray); font-size:.85rem; }
+.how summary { cursor:pointer; color:var(--ink); font-weight:500; }
+.how p { margin-top:.6rem; }
+
+.mini { display:none; }
+footer { border-top:1px solid var(--border); background:var(--surface); padding:2rem 5vw; display:flex; gap:1rem 2rem; flex-wrap:wrap; font-size:.85rem; }
+footer a { color:var(--gray); text-decoration:none; }
+footer a:hover { color:var(--ink); }
+
+@media (max-width:860px) {
+  main { padding-top:36px; }
+  .grid { grid-template-columns:1fr; }
+  .card { padding:1.4rem; }
+  #campos { grid-template-columns:1fr; }
+  .mini { display:flex; align-items:baseline; justify-content:space-between; position:sticky; top:0; z-index:10; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:.6rem 1.1rem; margin-bottom:1rem; box-shadow:0 6px 20px rgba(11,18,32,.07); font-size:.9rem; color:var(--gray); }
+  .mini b { font-family:var(--font-display); font-weight:400; font-size:1.7rem; color:var(--red); line-height:1.2; }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">Sales<span>Duo</span></a>
+  <a href="/#llamada" class="nav-cta">Hacer la llamada</a>
+</nav>
+
+<main>
+  <header>
+    <h1>¿Cuánto te cuesta un comercial <em>que no vende?</em></h1>
+    <p>Pon tus números. La cifra cambia al momento.</p>
+  </header>
+
+  <div class="mini" aria-hidden="true">Cada uno te cuesta <b data-total></b></div>
+
+  <div class="grid">
+    <form class="card" id="datos" onsubmit="return false">
+      <fieldset>
+        <legend>¿A qué te dedicas?</legend>
+        <div class="chips">
+          <label><input type="radio" name="sector" value="general" checked><span>General</span></label>
+          <label><input type="radio" name="sector" value="inmobiliaria"><span>Inmobiliaria</span></label>
+          <label><input type="radio" name="sector" value="formacion"><span>Formación</span></label>
+          <label><input type="radio" name="sector" value="call_center"><span>Call center</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>¿Cómo trabaja contigo?</legend>
+        <div class="chips">
+          <label><input type="radio" name="contrato" value="nomina" checked><span>En nómina</span></label>
+          <label><input type="radio" name="contrato" value="autonomo"><span>Autónomo</span></label>
+        </div>
+      </fieldset>
+      <div id="campos"></div>
+      <details class="how">
+        <summary>Cómo se calcula</summary>
+        <p>Sueldo de los meses que está contigo (en nómina se suma un 32 % aproximado de Seguridad Social a cargo de la empresa), horas de tu responsable (4,33 semanas al mes), contactos que se pierden y gastos de alta, baja y selección. Las cifras de partida son un ejemplo: cámbialas por las tuyas.</p>
+      </details>
+    </form>
+
+    <section class="card result" aria-label="Resultado">
+      <p class="total-label">Cada comercial que no vende te cuesta</p>
+      <p class="total" data-total aria-live="polite"></p>
+      <p class="total-sub" id="meses-txt"></p>
+
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <ul class="rows locked" id="rows"></ul>
+
+      <form class="form" id="lead" novalidate>
+        <h2>Recibe el informe completo</h2>
+        <div class="fg"><label for="nombre">Nombre</label><input id="nombre" autocomplete="given-name" maxlength="60"></div>
+        <div class="fg"><label for="email">Email</label><input id="email" type="email" autocomplete="email" maxlength="160"></div>
+        <div class="fg"><label for="telefono">Teléfono <span>(opcional)</span></label><input id="telefono" type="tel" autocomplete="tel" maxlength="20"></div>
+        <label class="check" id="ia-box" hidden>
+          <input type="checkbox" id="ia">
+          <span id="ia-txt"></span>
+        </label>
+        <p class="error" id="error" role="alert" hidden></p>
+        <button class="submit" id="enviar">Enviarme el informe</button>
+        <p class="legal">Daniel Ruiz (SalesDuo) usará tus datos para enviarte el informe y comentarlo contigo si lo necesitas. Puedes pedir que los borremos cuando quieras. <a href="https://app.salesduo.es/legal/privacidad" target="_blank" rel="noopener">Privacidad</a></p>
+      </form>
+
+      <div class="ok" id="ok" role="status" hidden>
+        <h2 id="ok-t"></h2>
+        <p id="ok-p"></p>
+        <a href="https://app.salesduo.es/demo?utm_source=landing&amp;utm_campaign=calculadora">Haz tú una llamada de prueba (3 min)</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <a href="/">SalesDuo</a>
+  <a href="mailto:hola@salesduo.es">Contacto</a>
+  <a href="https://app.salesduo.es/legal/privacidad">Privacidad</a>
+  <a href="#" data-cookie-settings>Cookies</a>
+</footer>
+
+<script>
+(function () {
+  var LOCAL = location.hostname === 'localhost';
+  var API = (LOCAL ? 'http://localhost:3000' : 'https://app.salesduo.es') + '/api/calculadora';
+
+  // La casilla de la llamada con IA NO se enseña hasta que la IA pueda llamar
+  // de verdad (Retell conectado). En local se ve con ?ia=1.
+  var IA_ACTIVA = false || (LOCAL && /[?&]ia=1/.test(location.search));
+  // El mismo texto está en salesduo-app/lib/calculadora.ts (es el que se guarda como prueba).
+  var IA_TEXTO = 'Acepto que una IA de SalesDuo me llame a este teléfono para hacerme una demostración comercial. Es opcional: recibirás el informe igual.';
+
+  // Mismos límites y misma fórmula que salesduo-app/lib/calculadora.ts.
+  var CAMPOS = [
+    { id: 'sueldo', txt: 'Sueldo bruto al mes', nota: 'Sin contar la Seguridad Social', un: '€', min: 0, max: 5000, paso: 50, v: 1500 },
+    { id: 'meses', txt: 'Meses hasta que ves que no funciona', un: 'meses', min: 1, max: 12, paso: 1, v: 3 },
+    { id: 'horas', txt: 'Horas a la semana que le dedica su responsable', un: 'horas', min: 0, max: 40, paso: 1, v: 4 },
+    { id: 'costeHora', txt: 'Lo que cuesta una hora de ese responsable', un: '€', min: 0, max: 150, paso: 1, v: 20 },
+    { id: 'leads', txt: 'Contactos que pierde al mes', un: '/ mes', min: 0, max: 500, paso: 5, v: 15 },
+    { id: 'costeLead', txt: 'Lo que te cuesta cada contacto', un: '€', min: 0, max: 300, paso: 1, v: 10 },
+    { id: 'gestion', txt: 'Selección, alta, baja y gestoría', un: '€', min: 0, max: 5000, paso: 50, v: 300 },
+    { id: 'alAno', txt: '¿Cuántos no te funcionan al año?', un: '/ año', min: 1, max: 100, paso: 1, v: 3 }
+  ];
+  var CONTACTO = { general: 'Contactos', inmobiliaria: 'Propietarios', formacion: 'Alumnos interesados', call_center: 'Leads' };
+  var PARTES = [['sueldo', 'Sueldo'], ['responsable', 'Horas del responsable'], ['leads', 'Contactos perdidos'], ['gestion', 'Alta, baja y selección']];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var val = {}, abierto = false;
+  var eur = function (n) { return Math.round(n).toLocaleString('es-ES', { useGrouping: 'always' }) + ' €'; };
+  var radio = function (n) { return document.querySelector('input[name=' + n + ']:checked').value; };
+
+  CAMPOS.forEach(function (c) {
+    val[c.id] = c.v;
+    var d = document.createElement('div');
+    d.className = 'field';
+    d.innerHTML = '<div class="field-top"><label for="n-' + c.id + '"><span id="t-' + c.id + '">' + c.txt + '</span>' + (c.nota ? '<small id="s-' + c.id + '">' + c.nota + '</small>' : '') + '</label>' +
+      '<div class="num"><input type="number" inputmode="numeric" id="n-' + c.id + '" min="' + c.min + '" max="' + c.max + '" value="' + c.v + '"><span>' + c.un + '</span></div></div>' +
+      '<input type="range" aria-label="' + c.txt + '" id="r-' + c.id + '" min="' + c.min + '" max="' + c.max + '" step="' + c.paso + '" value="' + c.v + '">';
+    $('campos').appendChild(d);
+    var n = $('n-' + c.id), r = $('r-' + c.id);
+    var pon = function (x) { val[c.id] = Math.min(c.max, Math.max(c.min, Math.round(Number(x) || 0))); pintar(); };
+    n.addEventListener('input', function () { pon(n.value); r.value = val[c.id]; });
+    n.addEventListener('blur', function () { n.value = val[c.id]; });
+    r.addEventListener('input', function () { pon(r.value); n.value = val[c.id]; });
+  });
+  document.querySelectorAll('input[type=radio]').forEach(function (r) { r.addEventListener('change', pintar); });
+
+  function calcular() {
+    var p = {
+      sueldo: val.sueldo * (radio('contrato') === 'nomina' ? 1.32 : 1) * val.meses,
+      responsable: val.horas * 4.33 * val.costeHora * val.meses,
+      leads: val.leads * val.costeLead * val.meses,
+      gestion: val.gestion
+    };
+    p.total = p.sueldo + p.responsable + p.leads + p.gestion;
+    return p;
+  }
+
+  function pintar() {
+    var p = calcular(), nomina = radio('contrato') === 'nomina', quien = CONTACTO[radio('sector')];
+    $('t-sueldo').textContent = nomina ? 'Sueldo bruto al mes' : 'Fijo que le pagas al mes';
+    $('s-sueldo').textContent = nomina ? 'Sin contar la Seguridad Social' : 'Si solo va a comisión, pon 0';
+    $('t-leads').textContent = quien + ' que pierde al mes';
+    document.querySelectorAll('[data-total]').forEach(function (e) { e.textContent = eur(p.total); });
+    $('meses-txt').textContent = val.meses === 1 ? 'en 1 mes, sin cerrar una venta.' : 'en ' + val.meses + ' meses, sin cerrar una venta.';
+    // Hasta que pide el informe, el detalle va borroso y con cifras de relleno.
+    $('bar').innerHTML = PARTES.map(function (x, i) { return '<i class="c' + (i + 1) + '" style="flex:' + (abierto ? p[x[0]] : 1) + ' 1 0"></i>'; }).join('');
+    $('rows').innerHTML = PARTES.map(function (x, i) {
+      return '<li><i class="c' + (i + 1) + '"></i>' + (x[0] === 'leads' ? quien + ' perdidos' : x[1]) + valor(p[x[0]]) + '</li>';
+    }).join('') + '<li class="year">Lo que pierdes al año' + valor(p.total * val.alAno) + '</li>';
+  }
+  function valor(n) { return abierto ? '<b>' + eur(n) + '</b>' : '<b aria-label="Lo verás en el informe">0.000 €</b>'; }
+
+  $('ia-txt').textContent = IA_TEXTO;
+  // Sin teléfono no hay a quién llamar: la casilla aparece al escribirlo y siempre sin marcar.
+  $('telefono').addEventListener('input', function () {
+    var hay = $('telefono').value.replace(/\D/g, '').length >= 9;
+    $('ia-box').hidden = !(IA_ACTIVA && hay);
+    if ($('ia-box').hidden) $('ia').checked = false;
+  });
+
+  function fallo(txt, campo) {
+    $('error').textContent = txt; $('error').hidden = false;
+    if (campo) $(campo).focus();
+  }
+
+  $('lead').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    $('error').hidden = true;
+    var nombre = $('nombre').value.trim(), email = $('email').value.trim(), tel = $('telefono').value.trim();
+    if (!nombre) return fallo('Escribe tu nombre.', 'nombre');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fallo('Revisa el email.', 'email');
+    if (tel && tel.replace(/\D/g, '').length < 9) return fallo('Revisa el teléfono o déjalo vacío.', 'telefono');
+    var b = $('enviar'); b.disabled = true; b.textContent = 'Enviando…';
+    try {
+      var res = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' }, // petición simple, sin preflight
+        body: JSON.stringify({ nombre: nombre, email: email, telefono: tel, aceptaIa: $('ia').checked, sector: radio('sector'), contrato: radio('contrato'), datos: val })
+      });
+      var r = await res.json().catch(function () { return {}; });
+      if (!res.ok) throw new Error(r.error || '');
+      abierto = true;
+      $('rows').classList.remove('locked');
+      pintar();
+      $('lead').hidden = true;
+      $('ok-t').textContent = r.llamada ? 'Coge el teléfono: te llamamos en 1 minuto' : 'Revisa tu correo';
+      $('ok-p').textContent = r.llamada
+        ? 'Te llamará la IA de SalesDuo desde un número que no conoces. El informe completo ya va a tu email.'
+        : 'Te hemos enviado el informe completo. Si no lo ves, mira en spam.';
+      $('ok').hidden = false;
+      $('ok').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (window.gtag) window.gtag('event', 'generate_lead', { form: 'calculadora' });
+    } catch (err) {
+      fallo(err.message && !/fetch|network|load/i.test(err.message) ? err.message : 'No se ha podido enviar. Inténtalo otra vez.');
+      b.disabled = false; b.textContent = 'Enviarme el informe';
+    }
+  });
+
+  pintar();
+})();
+</script>
+</body>
+</html>
